@@ -229,14 +229,14 @@ def build_empirical_charts(data: dict) -> None:
     for lang in ("en", "ko"):
         if lang == "en":
             t2 = "Same Pass, Different Answer: 0.65L Interior Knowledge vs. Thin lm_head Veneer on 4-Way BankMath"
-            sub2 = "Even at the exact same final token (0.65L), Gemma-4-31B already knows 95.8% (100.0% Dual-Span) while lm_head outputs 62.5%"
+            sub2 = "Even at the exact same final token (L41), Gemma-4-31B already knows 97.9% (100.0% Dual-Span) while lm_head outputs 62.5%"
             l_det = "lm_head Binary Det (%)"
             l_loc = "lm_head 4-Way Loc (Veneer/Diluted, %)"
             l_trm = "0.65L Same-Token Interior (%)"
             l_wb = "0.65L Dual-Span Electrode (%)"
         else:
             t2 = "같은 패스, 다른 대답: 이미 내부(0.65L)는 아는데 얇은 표면 베니어(lm_head)에서 틀리는 4지선다 금융 수리"
-            sub2 = "Gemma-4-31B는 완전히 동일한 패스의 0.65L 마지막 토큰에서 이미 95.8%(이중 스팬 100.0%)로 알고 있으나 lm_head에서 62.5%로 붕괴"
+            sub2 = "Gemma-4-31B는 완전히 동일한 패스의 L41 마지막 토큰에서 이미 97.9%(이중 스팬 100.0%)로 알고 있으나 lm_head에서 62.5%로 붕괴"
             l_det = "lm_head 이진 탐지 (%)"
             l_loc = "lm_head 4지선다 (표면 베니어 붕괴, %)"
             l_trm = "0.65L 동일 끝토큰 내부 판독 (%)"
