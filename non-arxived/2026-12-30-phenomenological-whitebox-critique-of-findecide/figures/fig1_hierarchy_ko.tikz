@@ -1,0 +1,25 @@
+\begin{tikzpicture}[font=\small, >=Latex]
+  \tikzstyle{hdrL}=[draw=blueA, fill=blueA!8, rounded corners=3pt, minimum width=7.1cm, minimum height=0.68cm, align=center, font=\small\bfseries, text=blueA]
+  \tikzstyle{hdrR}=[draw=tealA, fill=tealA!8, rounded corners=3pt, minimum width=7.1cm, minimum height=0.68cm, align=center, font=\small\bfseries, text=tealA]
+  \tikzstyle{boxMicro}=[draw=muted, fill=tintBg, rounded corners=4pt, text width=6.75cm, inner sep=5.5pt, align=left]
+  \tikzstyle{boxWB1}=[draw=blueA, line width=1.1pt, fill=blueA!7, rounded corners=4pt, text width=6.75cm, inner sep=5.5pt, align=left]
+  \tikzstyle{boxWB2}=[draw=tealA, line width=1.1pt, fill=tealA!8, rounded corners=4pt, text width=6.75cm, inner sep=5.5pt, align=left]
+  \tikzstyle{boxOld}=[draw=orangeA, dashed, line width=0.9pt, fill=orangeA!7, rounded corners=4pt, text width=6.75cm, inner sep=5.5pt, align=left]
+
+  \node[hdrL] (hl) at (0, 0) {의학·심장생리학 (확립된 이원 설명 계층)};
+  \node[hdrR] (hr) at (7.7, 0) {대규모 언어 모델 (현상학적 화이트박스 복원)};
+
+  \node[boxMicro] (mL) at (0, -1.30) {\textbf{1. 근원적 미시 계층 (세포·화학)}\\{\footnotesize $\mathrm{Na}^+/\mathrm{K}^+/\mathrm{Ca}^{2+}$ 이온 채널, 심근 수축 및 활동전위 반응.}};
+  \node[boxMicro] (mR) at (7.7, -1.30) {\textbf{1. 근원적 미시 계층 (교과서 수식)}\\{\footnotesize $QK^\top/\sqrt{d_k}$ 어텐션, RoPE 회전, SwiGLU 및 역전파 수식.}};
+
+  \node[draw=tealA, fill=tealA!10, rounded corners=8pt, inner xsep=8pt, inner ysep=3pt, font=\scriptsize\bfseries, text=tealA!80!black] (harm) at (3.85, -2.52) {상호 비충돌·보완 관계: 미시 수식이 거시 신호를 만들고, 내부 전극이 그 흐름을 직접 관측함};
+
+  \node[boxWB1] (wL) at (0, -3.92) {\textbf{2. 현상학적 기관 화이트박스 (심전도·초음파)}\\{\footnotesize 가슴 위 전극(ECG)으로 박동 리듬·판막 개폐·혈류 흐름을 실시간 해부.}};
+  \node[boxWB2] (wR) at (7.7, -3.92) {\textbf{2. 현상학적 화이트박스 \citep{jung2026inference,jung2026shared}}\\{\footnotesize $0.65L$ 내부 전극으로 의미 지도·구간별 오류·직교 문맥 분리 판독 (추가 VRAM $0$).}};
+
+  \node[boxOld] (oL) at (0, -5.85) {\textbf{청진기 이전의 표면 증상 집계}\\{\footnotesize 내부 관측 없이 약 20종을 투여해 보고 계단 숨찬 횟수만 비교.}};
+  \node[boxOld] (oR) at (7.7, -5.85) {\textbf{블랙박스 결정 벤치마크 \citep{kakaobank2026findecide}}\\{\footnotesize $31\mathrm{B}$ 모델 20종 복제($+62\,\mathrm{GB}$) 후 맨 끝 \texttt{A/B/C/D} 표면 확률만 집계.}};
+
+  \draw[<->, thick, tealA] (wL.east) -- (wR.west);
+  \draw[<->, dashed, orangeA] (oL.east) -- (oR.west);
+\end{tikzpicture}

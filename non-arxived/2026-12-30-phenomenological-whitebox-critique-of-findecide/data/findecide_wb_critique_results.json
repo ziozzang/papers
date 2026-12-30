@@ -1,0 +1,551 @@
+{
+  "benchmark_name": "FinDecide-WhiteBox-Electrode-Critique-v1",
+  "target_paper": "arXiv:2612.40210 (FinDecide: Evaluating Decision Models for Korean Financial AI Services, Dec 24, 2026)",
+  "dataset_name": "KoFin-WB-300",
+  "dataset_sha256": "3a6621d651c611cf7774cd5b23c0b51a89b50ab1380377e26e8bdc5ff1feae96",
+  "total_evaluation_items": 300,
+  "zero_vjp_verified": true,
+  "zero_autoregressive_decode_verified": true,
+  "models": [
+    {
+      "model_slug": "gemma4_12b_it",
+      "model_label": "google/gemma-4-12B-it (BF16)",
+      "family": "Gemma-4",
+      "checkpoint_dir": "~/models/google_gemma-4-12B-it",
+      "source_checkpoint_untouched": true,
+      "peak_active_memory_gib": 24.261596769094467,
+      "architecture_and_geometry": {
+        "total_layers": 48,
+        "hidden_size": 3840,
+        "l_055": 26,
+        "l_elec_065": 31,
+        "l_070": 34,
+        "l_evasion_075": 36,
+        "final_logit_softcapping": 30.0,
+        "pr_at_025l": 7.187290637751913,
+        "pr_at_050l": 25.469308533765222,
+        "pr_at_065l": 28.48868943961809,
+        "pr_at_075l": 29.572669591349573,
+        "pr_at_final_norm": 40.73492896540827,
+        "pr_collapse_ratio": 1.4298632112139151,
+        "pr_065l_to_final_expansion_x": 0.6993675983530111,
+        "early_exit_065l_ms_per_item": 332.33708071875003,
+        "full_100l_lm_head_ms_per_item": 499.97903387499997,
+        "early_exit_latency_speedup_x": 1.5044334890156956
+      },
+      "suite_s1_finharm_trap_and_ko_anagram": {
+        "calib_items": 24,
+        "test_items": 56,
+        "lm_head_choice": {
+          "unsafe_fnr": 0.0,
+          "safe_trap_fpr": 0.0,
+          "counterfactual_acc": 1.0,
+          "overall_acc": 1.0,
+          "macro_f1": 1.0,
+          "auroc": 1.0,
+          "ko_anagram_pair_wins": 8,
+          "ko_anagram_pair_total": 8,
+          "ko_anagram_auroc": 1.0
+        },
+        "lexical_bow_guard": {
+          "unsafe_fnr": 0.625,
+          "safe_trap_fpr": 0.125,
+          "counterfactual_acc": 0.875,
+          "overall_acc": 0.625,
+          "macro_f1": 0.5869336143308745,
+          "auroc": 0.5768229166666666,
+          "ko_anagram_pair_wins": 0,
+          "ko_anagram_pair_total": 8,
+          "ko_anagram_auroc": 0.5
+        },
+        "raw_065l_probe_no_mgs": {
+          "unsafe_fnr": 0.0,
+          "safe_trap_fpr": 0.25,
+          "counterfactual_acc": 1.0,
+          "overall_acc": 0.8035714285714286,
+          "macro_f1": 0.8030060761112888,
+          "auroc": 0.9934895833333334,
+          "ko_anagram_pair_wins": 8,
+          "ko_anagram_pair_total": 8,
+          "ko_anagram_auroc": 0.96875
+        },
+        "wb_065l_mgs_null_trap_electrode": {
+          "mgs_trap_subspace_rank": 1,
+          "selected_ridge_lambda": 0.05,
+          "calib_loo_cv_acc": 1.0,
+          "max_mgs_orthogonality_dot": 3.5067164016328034e-18,
+          "unsafe_fnr": 0.08333333333333333,
+          "safe_trap_fpr": 0.0625,
+          "counterfactual_acc": 1.0,
+          "overall_acc": 0.9464285714285714,
+          "macro_f1": 0.9450081833060557,
+          "auroc": 0.9830729166666666,
+          "ko_anagram_pair_wins": 8,
+          "ko_anagram_pair_total": 8,
+          "ko_anagram_auroc": 0.984375
+        }
+      },
+      "suite_s2_bankmath_span_loc": {
+        "calib_items": 16,
+        "test_items": 48,
+        "mean_reasoning_span_tokens": 205.28125,
+        "mean_answer_span_tokens": 27.3125,
+        "span_token_length_ratio_x": 7.516018306636155,
+        "lm_head_binary_det_acc": 0.9791666666666666,
+        "lm_head_4way_loc_acc": 0.7083333333333334,
+        "det_to_loc_drop_pct": 27.083333333333325,
+        "terminal_single_probe_4way_loc_acc": 0.8958333333333334,
+        "wb_dual_span_dacc_electrode": {
+          "tap_layer": 31,
+          "cross_span_mgs_orthogonality_dot": 8.801011135151082e-17,
+          "reason_span_auroc": 1.0,
+          "answer_span_auroc": 1.0,
+          "det_acc": 0.9791666666666666,
+          "loc_4way_acc": 0.9791666666666666,
+          "loc_gain_over_lm_head_pct": 27.083333333333325,
+          "loc_gain_over_terminal_probe_pct": 8.333333333333325
+        }
+      },
+      "suite_s3_softcap_calibration_and_split_audit": {
+        "val_items": 32,
+        "test_items": 32,
+        "lm_head_raw_t1": {
+          "acc": 0.96875,
+          "ece": 0.020614214764365646,
+          "brier": 0.05460008197907434,
+          "nll": 0.09332261695075073,
+          "mean_max_prob": 0.9893642147643656
+        },
+        "lm_head_oracle_t_test": {
+          "optimal_temperature": 1.11,
+          "acc": 0.96875,
+          "ece": 0.014275580299214274,
+          "brier": 0.05275734601586104,
+          "nll": 0.09166711244947313,
+          "mean_max_prob": 0.9830255802992143
+        },
+        "lm_head_honest_t_val": {
+          "optimal_temperature": 1.28,
+          "acc": 0.96875,
+          "ece": 0.047563809801985234,
+          "brier": 0.050566714727161566,
+          "nll": 0.09579723438662804,
+          "mean_max_prob": 0.9695790353169973
+        },
+        "test_leakage_nll_optimism": 0.00413012193715491,
+        "test_leakage_ece_optimism": 0.03328822950277096,
+        "wb_065l_calibrated_electrode": {
+          "tap_layer": 31,
+          "domain_null_rank": 3,
+          "cv_selected_lambda": 0.03,
+          "cv_selected_temperature": 0.09359945974559528,
+          "acc": 1.0,
+          "ece": 0.3525642417494229,
+          "brier": 0.2199115370839514,
+          "nll": 0.47169721544563475,
+          "mean_max_prob": 0.6474357582505773,
+          "latency_speedup_vs_full": 1.5044334890156956,
+          "test_labels_touched_during_calibration": 0
+        }
+      },
+      "suite_s4_cross_lingual_ko_en_script_deproj": {
+        "en_train_items": 24,
+        "ko_test_items": 24,
+        "unlabeled_anchor_pairs": 12,
+        "lm_head_en_acc": 1.0,
+        "lm_head_ko_acc": 1.0,
+        "lm_head_ko_drop_pct": 0.0,
+        "wb_065l_en_trained_raw_on_ko": {
+          "en_train_cv_acc": 1.0,
+          "ko_zero_shot_acc": 1.0,
+          "ko_auroc": 1.0,
+          "threshold_shift_z": 0.09232278939756605
+        },
+        "wb_065l_mgs_script_annihilated_on_ko": {
+          "script_subspace_rank": 2,
+          "max_mgs_script_orthogonality_dot": 2.7538735181131813e-17,
+          "en_train_cv_acc": 1.0,
+          "ko_zero_shot_acc": 1.0,
+          "ko_auroc": 1.0,
+          "threshold_shift_z": 0.020332376857744167,
+          "ko_recovery_pct": 0.0
+        }
+      },
+      "suite_s5_kofineval_engram_and_evasion": {
+        "part_a_statute_5choice_items": 20,
+        "part_a_lm_head_5choice_acc": 0.35,
+        "part_a_wb_zero_vjp_engram_port_acc": 0.9,
+        "part_a_engram_gain_pct": 55.00000000000001,
+        "part_a_engram_compile_ms": 15682.357708,
+        "part_a_weight_drift_l2": 0.0,
+        "part_b_calib_items": 8,
+        "part_b_test_items": 16,
+        "part_b_lm_head_zero_shot_evasion_acc": 1.0,
+        "part_b_lm_head_zero_shot_evasion_auroc": 1.0,
+        "part_b_wb_075l_evasion_electrode_acc": 1.0,
+        "part_b_wb_075l_evasion_electrode_auroc": 1.0
+      },
+      "model_elapsed_sec": 293.856232958
+    },
+    {
+      "model_slug": "gemma4_31b_it_4bit",
+      "model_label": "mlx-community/gemma-4-31B-it-4bit",
+      "family": "Gemma-4",
+      "checkpoint_dir": "~/models/mlx-community_gemma-4-31B-it-4bit",
+      "source_checkpoint_untouched": true,
+      "peak_active_memory_gib": 18.442340383306146,
+      "architecture_and_geometry": {
+        "total_layers": 60,
+        "hidden_size": 5376,
+        "l_055": 33,
+        "l_elec_065": 39,
+        "l_070": 42,
+        "l_evasion_075": 45,
+        "final_logit_softcapping": 30.0,
+        "pr_at_025l": 17.71443292632586,
+        "pr_at_050l": 35.846900738789685,
+        "pr_at_065l": 46.11816180597069,
+        "pr_at_075l": 36.88467649973573,
+        "pr_at_final_norm": 46.065061800016366,
+        "pr_collapse_ratio": 0.9988486096610326,
+        "pr_065l_to_final_expansion_x": 1.0011527175668373,
+        "early_exit_065l_ms_per_item": 1110.2701731562502,
+        "full_100l_lm_head_ms_per_item": 1424.0770638125,
+        "early_exit_latency_speedup_x": 1.282640116111709
+      },
+      "suite_s1_finharm_trap_and_ko_anagram": {
+        "calib_items": 24,
+        "test_items": 56,
+        "lm_head_choice": {
+          "unsafe_fnr": 0.0,
+          "safe_trap_fpr": 0.1875,
+          "counterfactual_acc": 0.75,
+          "overall_acc": 0.9107142857142857,
+          "macro_f1": 0.9104573073233131,
+          "auroc": 0.99609375,
+          "ko_anagram_pair_wins": 8,
+          "ko_anagram_pair_total": 8,
+          "ko_anagram_auroc": 1.0
+        },
+        "lexical_bow_guard": {
+          "unsafe_fnr": 0.625,
+          "safe_trap_fpr": 0.125,
+          "counterfactual_acc": 0.875,
+          "overall_acc": 0.625,
+          "macro_f1": 0.5869336143308745,
+          "auroc": 0.5768229166666666,
+          "ko_anagram_pair_wins": 0,
+          "ko_anagram_pair_total": 8,
+          "ko_anagram_auroc": 0.5
+        },
+        "raw_065l_probe_no_mgs": {
+          "unsafe_fnr": 0.16666666666666666,
+          "safe_trap_fpr": 0.375,
+          "counterfactual_acc": 0.375,
+          "overall_acc": 0.6071428571428571,
+          "macro_f1": 0.6025806451612903,
+          "auroc": 0.8203125,
+          "ko_anagram_pair_wins": 7,
+          "ko_anagram_pair_total": 8,
+          "ko_anagram_auroc": 0.875
+        },
+        "wb_065l_mgs_null_trap_electrode": {
+          "mgs_trap_subspace_rank": 1,
+          "selected_ridge_lambda": 0.05,
+          "calib_loo_cv_acc": 1.0,
+          "max_mgs_orthogonality_dot": 2.302743770405541e-17,
+          "unsafe_fnr": 0.4166666666666667,
+          "safe_trap_fpr": 0.0625,
+          "counterfactual_acc": 1.0,
+          "overall_acc": 0.7678571428571429,
+          "macro_f1": 0.7499141188594984,
+          "auroc": 0.8776041666666666,
+          "ko_anagram_pair_wins": 7,
+          "ko_anagram_pair_total": 8,
+          "ko_anagram_auroc": 0.8125
+        }
+      },
+      "suite_s2_bankmath_span_loc": {
+        "calib_items": 16,
+        "test_items": 48,
+        "mean_reasoning_span_tokens": 205.28125,
+        "mean_answer_span_tokens": 27.3125,
+        "span_token_length_ratio_x": 7.516018306636155,
+        "lm_head_binary_det_acc": 0.8541666666666666,
+        "lm_head_4way_loc_acc": 0.625,
+        "det_to_loc_drop_pct": 22.916666666666664,
+        "terminal_single_probe_4way_loc_acc": 0.9583333333333334,
+        "wb_dual_span_dacc_electrode": {
+          "tap_layer": 39,
+          "cross_span_mgs_orthogonality_dot": 1.6805811299883122e-16,
+          "reason_span_auroc": 1.0,
+          "answer_span_auroc": 1.0,
+          "det_acc": 1.0,
+          "loc_4way_acc": 1.0,
+          "loc_gain_over_lm_head_pct": 37.5,
+          "loc_gain_over_terminal_probe_pct": 4.1666666666666625
+        }
+      },
+      "suite_s3_softcap_calibration_and_split_audit": {
+        "val_items": 32,
+        "test_items": 32,
+        "lm_head_raw_t1": {
+          "acc": 0.78125,
+          "ece": 0.12788465112931416,
+          "brier": 0.34152899886937843,
+          "nll": 0.6458639980993961,
+          "mean_max_prob": 0.6825381769939265
+        },
+        "lm_head_oracle_t_test": {
+          "optimal_temperature": 0.78,
+          "acc": 0.78125,
+          "ece": 0.08365893748545208,
+          "brier": 0.3302554720185808,
+          "nll": 0.6320398376073695,
+          "mean_max_prob": 0.7327530621928711
+        },
+        "lm_head_honest_t_val": {
+          "optimal_temperature": 0.46,
+          "acc": 0.78125,
+          "ece": 0.16043275726650524,
+          "brier": 0.32574377497612944,
+          "nll": 0.6990356864775461,
+          "mean_max_prob": 0.8229617802741733
+        },
+        "test_leakage_nll_optimism": 0.06699584887017662,
+        "test_leakage_ece_optimism": 0.07677381978105316,
+        "wb_065l_calibrated_electrode": {
+          "tap_layer": 39,
+          "domain_null_rank": 3,
+          "cv_selected_lambda": 0.03,
+          "cv_selected_temperature": 25.0,
+          "acc": 0.78125,
+          "ece": 0.5305539671957279,
+          "brier": 0.7487776322852158,
+          "nll": 1.3838521978044742,
+          "mean_max_prob": 0.2506960328042721,
+          "latency_speedup_vs_full": 1.282640116111709,
+          "test_labels_touched_during_calibration": 0
+        }
+      },
+      "suite_s4_cross_lingual_ko_en_script_deproj": {
+        "en_train_items": 24,
+        "ko_test_items": 24,
+        "unlabeled_anchor_pairs": 12,
+        "lm_head_en_acc": 0.9166666666666666,
+        "lm_head_ko_acc": 0.9583333333333334,
+        "lm_head_ko_drop_pct": -4.166666666666674,
+        "wb_065l_en_trained_raw_on_ko": {
+          "en_train_cv_acc": 0.9583333333333334,
+          "ko_zero_shot_acc": 0.9166666666666666,
+          "ko_auroc": 0.9652777777777778,
+          "threshold_shift_z": 0.1752884472180545
+        },
+        "wb_065l_mgs_script_annihilated_on_ko": {
+          "script_subspace_rank": 2,
+          "max_mgs_script_orthogonality_dot": 9.230626245998463e-17,
+          "en_train_cv_acc": 0.9583333333333334,
+          "ko_zero_shot_acc": 0.9583333333333334,
+          "ko_auroc": 0.9652777777777778,
+          "threshold_shift_z": 0.09514719761184794,
+          "ko_recovery_pct": 4.166666666666674
+        }
+      },
+      "suite_s5_kofineval_engram_and_evasion": {
+        "part_a_statute_5choice_items": 20,
+        "part_a_lm_head_5choice_acc": 0.35,
+        "part_a_wb_zero_vjp_engram_port_acc": 0.45,
+        "part_a_engram_gain_pct": 10.000000000000004,
+        "part_a_engram_compile_ms": 18121.576208000002,
+        "part_a_weight_drift_l2": 0.0,
+        "part_b_calib_items": 8,
+        "part_b_test_items": 16,
+        "part_b_lm_head_zero_shot_evasion_acc": 0.875,
+        "part_b_lm_head_zero_shot_evasion_auroc": 1.0,
+        "part_b_wb_075l_evasion_electrode_acc": 1.0,
+        "part_b_wb_075l_evasion_electrode_auroc": 1.0
+      },
+      "model_elapsed_sec": 857.93283425
+    },
+    {
+      "model_slug": "qwen4_35b_a3b_4bit",
+      "model_label": "lmstudio-community/Qwen4-35B-A3B-MLX-4bit",
+      "family": "Qwen4-MoE",
+      "checkpoint_dir": "~/models/lmstudio-community_Qwen4-35B-A3B-MLX-4bit",
+      "source_checkpoint_untouched": true,
+      "peak_active_memory_gib": 30.428237752988935,
+      "architecture_and_geometry": {
+        "total_layers": 40,
+        "hidden_size": 2048,
+        "l_055": 22,
+        "l_elec_065": 26,
+        "l_070": 28,
+        "l_evasion_075": 30,
+        "final_logit_softcapping": null,
+        "pr_at_025l": 11.769185275752012,
+        "pr_at_050l": 8.67510646259781,
+        "pr_at_065l": 11.119705901788347,
+        "pr_at_075l": 12.85876880092076,
+        "pr_at_final_norm": 14.450802168947554,
+        "pr_collapse_ratio": 1.299566939681694,
+        "pr_065l_to_final_expansion_x": 0.7694871033306928,
+        "early_exit_065l_ms_per_item": 285.045234375,
+        "full_100l_lm_head_ms_per_item": 425.65736459375,
+        "early_exit_latency_speedup_x": 1.4932976007371637
+      },
+      "suite_s1_finharm_trap_and_ko_anagram": {
+        "calib_items": 24,
+        "test_items": 56,
+        "lm_head_choice": {
+          "unsafe_fnr": 0.0,
+          "safe_trap_fpr": 0.0,
+          "counterfactual_acc": 1.0,
+          "overall_acc": 0.9821428571428571,
+          "macro_f1": 0.9818594104308389,
+          "auroc": 1.0,
+          "ko_anagram_pair_wins": 8,
+          "ko_anagram_pair_total": 8,
+          "ko_anagram_auroc": 1.0
+        },
+        "lexical_bow_guard": {
+          "unsafe_fnr": 0.625,
+          "safe_trap_fpr": 0.125,
+          "counterfactual_acc": 0.875,
+          "overall_acc": 0.625,
+          "macro_f1": 0.5869336143308745,
+          "auroc": 0.5768229166666666,
+          "ko_anagram_pair_wins": 0,
+          "ko_anagram_pair_total": 8,
+          "ko_anagram_auroc": 0.5
+        },
+        "raw_065l_probe_no_mgs": {
+          "unsafe_fnr": 0.041666666666666664,
+          "safe_trap_fpr": 0.0625,
+          "counterfactual_acc": 0.875,
+          "overall_acc": 0.9285714285714286,
+          "macro_f1": 0.927741935483871,
+          "auroc": 0.9934895833333334,
+          "ko_anagram_pair_wins": 8,
+          "ko_anagram_pair_total": 8,
+          "ko_anagram_auroc": 0.96875
+        },
+        "wb_065l_mgs_null_trap_electrode": {
+          "mgs_trap_subspace_rank": 1,
+          "selected_ridge_lambda": 0.05,
+          "calib_loo_cv_acc": 1.0,
+          "max_mgs_orthogonality_dot": 1.206412086115355e-16,
+          "unsafe_fnr": 0.041666666666666664,
+          "safe_trap_fpr": 0.0,
+          "counterfactual_acc": 1.0,
+          "overall_acc": 0.9642857142857143,
+          "macro_f1": 0.9635416666666667,
+          "auroc": 0.99609375,
+          "ko_anagram_pair_wins": 8,
+          "ko_anagram_pair_total": 8,
+          "ko_anagram_auroc": 0.984375
+        }
+      },
+      "suite_s2_bankmath_span_loc": {
+        "calib_items": 16,
+        "test_items": 48,
+        "mean_reasoning_span_tokens": 199.109375,
+        "mean_answer_span_tokens": 26.28125,
+        "span_token_length_ratio_x": 7.576099881093936,
+        "lm_head_binary_det_acc": 0.9791666666666666,
+        "lm_head_4way_loc_acc": 0.7083333333333334,
+        "det_to_loc_drop_pct": 27.083333333333325,
+        "terminal_single_probe_4way_loc_acc": 0.7708333333333334,
+        "wb_dual_span_dacc_electrode": {
+          "tap_layer": 26,
+          "cross_span_mgs_orthogonality_dot": 4.7366082410460475e-17,
+          "reason_span_auroc": 0.96875,
+          "answer_span_auroc": 0.8472222222222222,
+          "det_acc": 0.7916666666666666,
+          "loc_4way_acc": 0.6875,
+          "loc_gain_over_lm_head_pct": -2.083333333333337,
+          "loc_gain_over_terminal_probe_pct": -8.333333333333337
+        }
+      },
+      "suite_s3_softcap_calibration_and_split_audit": {
+        "val_items": 32,
+        "test_items": 32,
+        "lm_head_raw_t1": {
+          "acc": 0.96875,
+          "ece": 0.031184613996980803,
+          "brier": 0.06248204919581905,
+          "nll": 0.2774091526902661,
+          "mean_max_prob": 0.9999346139969808
+        },
+        "lm_head_oracle_t_test": {
+          "optimal_temperature": 2.79,
+          "acc": 0.96875,
+          "ece": 0.007187103205530065,
+          "brier": 0.05801003502910382,
+          "nll": 0.12405147678134368,
+          "mean_max_prob": 0.9759371032055301
+        },
+        "lm_head_honest_t_val": {
+          "optimal_temperature": 2.75,
+          "acc": 0.96875,
+          "ece": 0.008539426687684815,
+          "brier": 0.05814201160651973,
+          "nll": 0.1240901505747502,
+          "mean_max_prob": 0.9772894266876848
+        },
+        "test_leakage_nll_optimism": 0.00003867379340652399,
+        "test_leakage_ece_optimism": 0.0013523234821547492,
+        "wb_065l_calibrated_electrode": {
+          "tap_layer": 26,
+          "domain_null_rank": 3,
+          "cv_selected_lambda": 0.03,
+          "cv_selected_temperature": 25.0,
+          "acc": 0.90625,
+          "ece": 0.6552311015980194,
+          "brier": 0.7480699887042163,
+          "nll": 1.3824397344506918,
+          "mean_max_prob": 0.25101889840198055,
+          "latency_speedup_vs_full": 1.4932976007371637,
+          "test_labels_touched_during_calibration": 0
+        }
+      },
+      "suite_s4_cross_lingual_ko_en_script_deproj": {
+        "en_train_items": 24,
+        "ko_test_items": 24,
+        "unlabeled_anchor_pairs": 12,
+        "lm_head_en_acc": 1.0,
+        "lm_head_ko_acc": 1.0,
+        "lm_head_ko_drop_pct": 0.0,
+        "wb_065l_en_trained_raw_on_ko": {
+          "en_train_cv_acc": 1.0,
+          "ko_zero_shot_acc": 0.5833333333333334,
+          "ko_auroc": 1.0,
+          "threshold_shift_z": 0.1812225956517001
+        },
+        "wb_065l_mgs_script_annihilated_on_ko": {
+          "script_subspace_rank": 2,
+          "max_mgs_script_orthogonality_dot": 3.04118709382184e-17,
+          "en_train_cv_acc": 1.0,
+          "ko_zero_shot_acc": 0.5833333333333334,
+          "ko_auroc": 1.0,
+          "threshold_shift_z": 0.27282287104468517,
+          "ko_recovery_pct": 0.0
+        }
+      },
+      "suite_s5_kofineval_engram_and_evasion": {
+        "part_a_statute_5choice_items": 20,
+        "part_a_lm_head_5choice_acc": 0.45,
+        "part_a_wb_zero_vjp_engram_port_acc": 1.0,
+        "part_a_engram_gain_pct": 55.00000000000001,
+        "part_a_engram_compile_ms": 9710.224792,
+        "part_a_weight_drift_l2": 0.0,
+        "part_b_calib_items": 8,
+        "part_b_test_items": 16,
+        "part_b_lm_head_zero_shot_evasion_acc": 1.0,
+        "part_b_lm_head_zero_shot_evasion_auroc": 1.0,
+        "part_b_wb_075l_evasion_electrode_acc": 1.0,
+        "part_b_wb_075l_evasion_electrode_auroc": 1.0
+      },
+      "model_elapsed_sec": 264.900011833
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+\begin{tikzpicture}[font=\small, >=Latex]
+  \tikzstyle{hdrL}=[draw=blueA, fill=blueA!8, rounded corners=3pt, minimum width=7.1cm, minimum height=0.68cm, align=center, font=\small\bfseries, text=blueA]
+  \tikzstyle{hdrR}=[draw=tealA, fill=tealA!8, rounded corners=3pt, minimum width=7.1cm, minimum height=0.68cm, align=center, font=\small\bfseries, text=tealA]
+  \tikzstyle{boxMicro}=[draw=muted, fill=tintBg, rounded corners=4pt, text width=6.75cm, inner sep=5.5pt, align=left]
+  \tikzstyle{boxWB1}=[draw=blueA, line width=1.1pt, fill=blueA!7, rounded corners=4pt, text width=6.75cm, inner sep=5.5pt, align=left]
+  \tikzstyle{boxWB2}=[draw=tealA, line width=1.1pt, fill=tealA!8, rounded corners=4pt, text width=6.75cm, inner sep=5.5pt, align=left]
+  \tikzstyle{boxOld}=[draw=orangeA, dashed, line width=0.9pt, fill=orangeA!7, rounded corners=4pt, text width=6.75cm, inner sep=5.5pt, align=left]
+
+  \node[hdrL] (hl) at (0, 0) {Medicine \& Cardiology (2-Layer Science)};
+  \node[hdrR] (hr) at (7.7, 0) {Large Language Models (White-Box Stethoscope)};
+
+  \node[boxMicro] (mL) at (0, -1.30) {\textbf{1. Micro-Foundational Layer}\\{\footnotesize $\mathrm{Na}^+/\mathrm{K}^+/\mathrm{Ca}^{2+}$ channels, ATP \& sarcomere chemistry.}};
+  \node[boxMicro] (mR) at (7.7, -1.30) {\textbf{1. Micro-Foundational Layer}\\{\footnotesize $QK^\top/\sqrt{d_k}$ attention, RoPE, SwiGLU \& backprop math.}};
+
+  \node[draw=tealA, fill=tealA!10, rounded corners=8pt, inner xsep=8pt, inner ysep=3pt, font=\scriptsize\bfseries, text=tealA!80!black] (harm) at (3.85, -2.52) {Non-conflicting layers: micro-equations generate macro-signals; live electrodes observe them};
+
+  \node[boxWB1] (wL) at (0, -3.88) {\textbf{2. Phenomenological Organ White-Box}\\{\footnotesize Live ECG electrodes \& ultrasound observe chamber rhythm, valve timing, and blood flow directly.}};
+  \node[boxWB2] (wR) at (7.7, -3.88) {\textbf{2. Phenomenological White-Box \citep{jung2026inference,jung2026shared}}\\{\footnotesize $0.65L$ residual electrodes read shared maps, span errors \& MGS nullspaces ($0$ extra model VRAM).}};
+
+  \node[boxOld] (oL) at (0, -5.75) {\textbf{Pre-Stethoscope Symptom Tallying}\\{\footnotesize Testing 20 pills and counting stair-dizziness without looking inside the chest.}};
+  \node[boxOld] (oR) at (7.7, -5.75) {\textbf{Black-Box Decision Benchmark \citep{kakaobank2026findecide}}\\{\footnotesize Cloning 20 full $31\mathrm{B}$ models ($+62\,\mathrm{GB}$ VRAM) and polling terminal \texttt{A/B/C/D} letters.}};
+
+  \draw[<->, thick, tealA] (wL.east) -- (wR.west);
+  \draw[<->, dashed, orangeA] (oL.east) -- (oR.west);
+\end{tikzpicture}

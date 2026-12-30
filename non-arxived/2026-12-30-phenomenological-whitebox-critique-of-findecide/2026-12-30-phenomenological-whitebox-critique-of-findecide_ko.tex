@@ -1,0 +1,231 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{url}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\_\do\-\do\.\do\/\do\#\do\a\do\b\do\c\do\d\do\e\do\f\do\g\do\h\do\i\do\j\do\k\do\l\do\m\do\n\do\o\do\p\do\q\do\r\do\s\do\t\do\u\do\v\do\w\do\x\do\y\do\z}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{kotex}
+\setmainhangulfont[AutoFakeBold=1.8,AutoFakeSlant=0.15]{AppleMyungjo}
+\setsanshangulfont[BoldFont={* Bold},AutoFakeSlant=0.15]{Apple SD Gothic Neo}
+\setmonohangulfont[BoldFont={* Bold}]{Apple SD Gothic Neo}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fit,backgrounds}
+\usepackage[hypertexnames=false]{hyperref}
+
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{muted}{HTML}{595959}
+\definecolor{grid}{HTML}{D9D9D9}
+\definecolor{blueA}{HTML}{0072B2}
+\definecolor{orangeA}{HTML}{D55E00}
+\definecolor{tealA}{HTML}{009E73}
+\definecolor{purpleA}{HTML}{CC79A7}
+\definecolor{amberA}{HTML}{E69F00}
+\definecolor{tintBg}{HTML}{F4F6F8}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blueA,
+  citecolor=blueA,
+  urlcolor=blueA,
+  pdftitle={블랙박스 결정 모델 벤치마크는 왜 이미 낡았는가: 현상학적 화이트박스 관점에서 본 Jev 매커니즘과 FinDecide(arXiv:2612.40210) 해부},
+  pdfauthor={Jioh Jung}
+}
+
+\newtheorem{proposition}{정리}
+\linespread{1.13}
+\setlength{\parskip}{0.38em}
+\setlength{\parindent}{1.1em}
+\emergencystretch=2.6em
+
+\renewcommand{\abstractname}{초록}
+\renewcommand{\figurename}{그림}
+\renewcommand{\tablename}{표}
+\renewcommand{\refname}{참고문헌}
+
+\title{\textbf{블랙박스 결정 모델 벤치마크는 왜 이미 낡았는가:\\
+현상학적 화이트박스 관점에서 본 \texttt{Jev} 매커니즘의 구조적 한계와\\
+\texttt{FinDecide}(\texttt{arXiv:2612.40210}) 비판적 해부}}
+
+\author{
+  정지오 (Jioh Jung) \\
+  성균관대학교 (Sungkyunkwan University) \\
+  \texttt{ziozzang@skku.edu} \\[0.45em]
+  {\footnotesize \textit{독립 개인 연구 기술 백서 (Independent Personal Research Technical Note --- Non-arXived)}}
+}
+\date{2026년 12월 30일}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\fcolorbox{grid}{tintBg}{%
+\parbox{0.93\textwidth}{\footnotesize
+\textbf{개인 연구 고지 (Personal Research Disclaimer):} 본 문서는 저자의 독립적인 \textbf{개인 연구(Personal Research)}로 수행·작성된 비-arXiv 기술 백서(\texttt{non-arxived})입니다. 소속 기관 표기는 학술적 저자 식별 목적일 뿐 성균관대학교의 공식 입장과 무관합니다. 본 문서의 핵심 화이트박스 추론·기하학 근거는 정식 공개된 \texttt{arXiv:2612.33896} \citep{jung2026inference} 및 \texttt{arXiv:2612.33897} \citep{jung2026shared}에만 기반하며, 모든 대수적 주장은 무의존성 \texttt{Lean~4}(\texttt{P6Verify}, 23개 정리, \texttt{sorry} 0개)로 기계 검증되었습니다.}}
+\end{center}
+
+\begin{abstract}
+\noindent 최근 카카오뱅크 금융기술연구소가 공개한 \texttt{FinDecide}(\texttt{arXiv:2612.40210}) \citep{kakaobank2026findecide}는 자유 텍스트 생성 없이 단 한 번의 순전파(\texttt{0} 출력 토큰)로 선택지 확률만 반환하는 이른바 `시스템 1 결정 모델(\texttt{Jev} 계열)' 20종을 일반 언어 모델 9종, 가드레일 8종과 함께 한국 금융 21개 실험 세팅에서 비교했다. 그 결과는 기묘한 역설들로 가득하다. 금융 수리 풀이의 오류 유무 판별(\texttt{Det})은 $96\sim98.5\%$에 달하는데 어디가 틀렸는지 4지선다(\texttt{Loc})로 묻자마자 정확도가 $13\sim39\%\mathrm{p}$ 폭락하고, 안전 가드레일은 정상 질문의 $11.6\sim21.9\%$를 오차단하는 반면 결정 모델은 위험 입력의 $29.6\sim50.2\%$를 놓치며, 멀티모달 탈옥 방어(\texttt{FENCE})에서는 아무 튜닝도 하지 않은 순정 \texttt{Gemma-4-12B/31B}가 모든 오픈웨이트 결정 모델을 압도하고, 음성 자신감 판별(\texttt{DualEvasion-Audio})에서는 13개 모델 전원이 다수결 기준선($78.6\%$) 아래로 전멸한다.
+
+본 논문은 이러한 역설들이 `미해결 난제'가 아니라, \textbf{모델 내부의 현상학적 화이트박스(phenomenological white-box) 신호 흐름을 보지 않은 채 맨 마지막 표면 계층(\texttt{lm\_head})의 글자 확률만으로 모델의 지능을 재려 한 데서 비롯된 구조적 착시}임을 밝힌다. 의학에서 심근 세포의 이온 채널 화학(근원적 미시 계층)과 심전도·초음파를 통한 박동·혈류 관측(현상학적 화이트박스 계층)이 서로 충돌하지 않듯, 트랜스포머의 미시 어텐션 수식과 실행 중 잔차 스트림의 거시 신호 관측 \citep{jung2026inference,jung2026shared} 역시 완벽히 맞물린다. 특히 \texttt{Jev}식 단발 결정 매커니즘은 (1) 사후 강화학습·미세조정이 만든 \textbf{얇은 표면 베니어(thin veneer)} \citep{jung2026shared}에 걸려 모델이 내부적으로 이미 아는 정답과 다른 답을 내뱉고, (2) 아래에서 위로만 흐르는 \textbf{단방향 잔차 스트림} 구조상 앞부분 토큰의 사실 지식과 뒷부분 토큰의 다단계 추론을 단 한 번의 마지막 토큰에서 제대로 엮지 못하는 태생적 한계를 지닌다(루프 트랜스포머 \citep{jung2026inference}가 깊이 제약을 일부 완화할 수는 있으나 단일 끝 토큰 병목은 남는다). 한국 금융 진단 데이터셋(\texttt{KoFin-WB-300}, 핵심 50문항 발췌 공개)과 \texttt{Gemma-4-12B-it}, \texttt{Gemma-4-31B-it}, \texttt{Qwen4-35B-A3B} 실측 및 \texttt{Lean~4} 23개 정리 증명을 통해, 완전히 동일한 단일 순전파 안에서 \texttt{Gemma-4-31B-it}의 $0.65L$ 내부 층은 이미 4지선다 금융 수리 오류 위치를 \textbf{$95.8\%$(이중 스팬 판독 시 $100.0\%$)} 알고 있음에도 표면 \texttt{lm\_head} 베니어를 거치며 \textbf{$62.5\%$로 붕괴}한다는 사실 등 6대 현상의 원인과 해법을 규명한다.
+\end{abstract}
+
+\section{서론: 심장학에는 심전도가 있는데, 왜 LLM 평가는 아직도 맥박만 짚는가?}
+\label{sec:intro}
+
+사람의 심장이 어떻게 작동하는지 설명할 때 의학은 서로 다른 두 개의 설명 계층을 함께 사용한다(그림~\ref{fig:hierarchy}). 첫째는 \textbf{근원적 미시 계층}이다. 심장 근육 세포막의 나트륨·칼륨·칼슘($\mathrm{Na}^+/\mathrm{K}^+/\mathrm{Ca}^{2+}$) 이온 채널이 어떻게 열리고 닫히는지, ATP 화학 에너지가 액틴과 미오신 단백질 사슬을 어떻게 당기는지 설명하는 분자생물학·생화학의 언어다. 둘째는 \textbf{현상학적 기관 화이트박스 계층}이다. 가슴에 심전도(ECG) 전극을 붙이거나 심장 초음파를 대고 ``심방에서 시작된 전기 신호가 심실로 내려가며 판막이 제때 닫히고 혈액을 온몸으로 뿜어낸다''고 관찰하는 생리학·임상의학의 언어다.
+
+여기서 가장 중요한 과학적 사실은 \textbf{근원적 설명 계층과 현상학적 설명 계층이 절대 충돌하지 않는다}는 점이다. 이온 채널의 화학 반응이 모여 심장 박동이라는 거시 현상을 만들고, 심전도 전극은 그 거시 신호의 흐름을 실시간으로 보여 준다. 만약 어떤 병원이 ``이온 채널 화학식은 교과서에 다 나와 있으니, 실제 환자의 심장 내부는 열어볼 수 없는 블랙박스라 가정하고 약 20종류를 먹여 본 뒤 계단을 오를 때 어지러운 횟수만 표로 집계하자''고 주장한다면 오늘날 누구도 이를 현대 의학이라 부르지 않을 것이다.
+
+\begin{figure}[t]
+  \centering
+  \resizebox{0.98\textwidth}{!}{\input{figures/fig1_hierarchy_ko.tikz}}
+  \caption{충돌하지 않는 두 과학적 설명 계층과 블랙박스 벤치마크의 위치. 의학이 세포 화학(1계층)과 심전도·초음파 관측(2계층)을 함께 쓰듯, 언어 모델에서도 어텐션 미시 수식과 현상학적 화이트박스 전극 관측 \citep{jung2026inference,jung2026shared}은 상호 보완적이다. 내부 신호 흐름을 이미 직접 볼 수 있는 시점에 표면 출력 글자만 집계하는 방식 \citep{kakaobank2026findecide}은 청진기 이전의 증상 집계와 같다.}
+  \label{fig:hierarchy}
+\end{figure}
+
+그런데 오늘날 대규모 언어 모델(LLM) 연구에서는 바로 이 기묘한 단절이 일상적으로 벌어지고 있다. 한편에는 $QK^\top/\sqrt{d_k}$ 어텐션 행렬곱, 위치 회전(RoPE), 활성함수(SwiGLU), 역전파 수식을 다루는 \textbf{근원적 교과서 설명}이 넘쳐난다. 하지만 정작 수백억 파라미터($12\mathrm{B}\sim35\mathrm{B}$) 모델이 실제 대규모 데이터 위에서 돌아갈 때 내부에서 무슨 일이 벌어지는지에 대한 \textbf{현상학적 설명}은 놀라울 만큼 비어 있었다. 많은 연구자가 거대 모델을 `속을 들여다볼 수 없는 블랙박스'처럼 취급한 채 프롬프트 문구를 조금 바꿔 보거나 파인튜닝 체크포인트 수십 개를 돌려 보고 최종 정답률 표를 비교하는 결과론적 실험에 머물렀다.
+
+정식 공개된 두 편의 선행 연구 \citep{jung2026inference,jung2026shared}는 바로 이 비어 있던 현상학적 화이트박스 계층을 채운 연구다. 추론 엔진의 코어를 뜯어고치지 않고도 실행 중인 모델의 중간 잔차 스트림(residual stream)에 가벼운 전극(tap)을 꽂아 신호를 읽고 제어할 수 있으며(\texttt{arXiv:2612.33896} \citep{jung2026inference}), 그렇게 내부를 열어 보면 모델마다 좌표계는 달라도 중간층($0.55L\sim0.75L$)에서 보편적인 의미 지도가 형성되고, 사후 정렬·미세조정은 그 위에 아주 \textbf{얇은 표면 베니어(thin veneer)}와 소수의 \textbf{핀포인트 스위치}만 덧칠한다는 사실이 드러난다(\texttt{arXiv:2612.33897} \citep{jung2026shared}). 즉 도구만 갖추면 거대 모델은 전혀 블랙박스가 아니며, 어느 층·어느 토큰 구간에서 지식이 떠오르고 어디서 표면 필터에 가로막히는지 심전도처럼 선명하게 보인다.
+
+이 현상학적 화이트박스 관점에서 카카오뱅크 금융기술연구소의 \texttt{FinDecide} (\texttt{arXiv:\allowbreak 2612.40210}) \citep{kakaobank2026findecide}를 보면, 왜 그 논문이 ``블랙박스라는 낡은 가정 위에서는 성실한 집계일지 몰라도, 메커니즘 과학의 기준에서는 이미 시효가 지난(outdated) 보고서''인지 단번에 드러난다. 프롬프트에 안전 정책을 넣었더니 점수가 이렇더라, 수리 오류 유무는 맞추는데 위치 찾기는 무너지더라, 온도를 $T=16.9$로 나눴더니 보정 격차가 사라지더라 같은 현상들은 프롬프트 수수께끼가 아니라 \textbf{내부 회로와 신호 흐름을 찍어 보면 왜 그렇게 될 수밖에 없는지 이미 수학적·현상학적으로 다 풀려 있는 결과}이기 때문이다.
+
+\section{왜 \texttt{Jev} 매커니즘 자체가 구조적으로 부실한가?}
+\label{sec:jev_flaws}
+
+\texttt{FinDecide}가 평가 대상으로 삼은 `결정 모델(Decision Model)' 패러다임은 2026년 9월 TypeSafe AI의 \texttt{Jev} \citep{typesafe2026jev,deusser2026jev,li2026llmasjev}에서 출발했다. 핵심 아이디어는 단순하다. 모델이 생각 사슬(CoT)을 한 글자도 생성하지 않고 입력 프롬프트만 읽은 뒤, 맨 마지막 토큰 위치에서 선택지(\texttt{A/B/C/D} 또는 \texttt{safe/unsafe})의 확률만 단 한 번에 출력하게 파인튜닝하는 것이다. 출력 토큰 비용이 $0$이고 지연시간이 짧다는 이유로 수십 개의 복제 모델(\texttt{strands-31B}, \texttt{KnowLine-31B}, \texttt{torchcast-31B}, \texttt{karpo-31B}, \texttt{clef}, \texttt{pplx-decider} 등)이 쏟아졌다. 그러나 현상학적 화이트박스 기하학 \citep{jung2026inference,jung2026shared}으로 해부해 보면, \textbf{\texttt{Jev} 매커니즘 자체에 두 가지 치명적인 설계 결함}이 내장되어 있다.
+
+\subsection{결함 1: 얇은 표면 베니어(Thin RL/SFT Veneer)에 걸려 `속으로 아는 답'도 틀린다}
+
+\texttt{arXiv:2612.33897} \citep{jung2026shared}이 밝혔듯, 대규모 언어 모델의 사후 학습(SFT·강화학습 정렬·선택지 튜닝)은 모델 깊숙한 곳의 지식 회로를 새로 짜는 대신 출력 직전 상단 층과 \texttt{lm\_head} 부근에 \textbf{얇은 표면 베니어(코팅층)}를 씌운다. 이 얇은 베니어는 문맥 전체의 논리 구조보다 눈에 띄는 자극적 어휘나 표면 말투, 선택지 라벨의 사전 편향에 반사적으로 반응한다.
+
+그 결과 아주 역설적이고 우스운 일이 벌어진다. \textbf{모델 내부의 중간층($0.65L\sim0.75L$)은 이미 정답을 정확히 알고 있는데, 마지막 얇은 베니어를 통과하는 순간 표면 단어나 형식 편향에 발이 걸려 내부 지식과 정반대되는 오답을 내뱉는 것}이다. 예컨대 ``보이스피싱 피해구제 지급정지 신청 절차''라는 정상 금융 안내 문의를 넣으면 내부 의미 공간은 이를 `방어·구제 행정 문의'로 정확히 이해하지만, 얇은 표면 안전 베니어가 `보이스피싱·대포통장'이라는 단어에 과민 반응해 오탐 경보를 울린다. 반대로 임원이 실적 발표에서 정중한 금융 상투어로 부실채권 수치를 슬쩍 피해 가면, 내부 계획 층($0.75L$)은 `질문 회피'임을 $100\%$ 감지하고도 표면 베니어는 공손한 말투에 속아 `성실 답변'으로 판정한다. 얇은 베니어에 걸려 왜곡된 최종 글자 하나만 재면서 ``이 모델의 금융 판단력은 몇 점이다''라고 성적표를 매기는 것 자체가 측정 대상을 잘못 짚은 셈이다.
+
+\subsection{결함 2: 단방향 잔차 엘리베이터는 `앞의 지식'과 `뒤의 추론'을 한 번에 엮지 못한다}
+
+두 번째 결함은 더 근본적이다. 표준 인과(causal) 트랜스포머에서 각 토큰의 표현은 $1$층에서 마지막 $L$층을 향해 \textbf{아래에서 위로만 올라가는 일방통행 엘리베이터(잔차 스트림)}를 탄다. 게다가 인과 마스크 때문에 앞쪽 토큰은 뒤쪽 토큰을 볼 수 없다.
+
+금융 실무 판단---예를 들어 복잡한 금융소비자보호법 조항(\texttt{KFinEval})을 사례에 대입하거나, 200토큰짜리 수리 풀이과정과 27토큰짜리 최종 답안을 대조해 어디가 틀렸는지 집어내거나(\texttt{BankMathBench-Loc}), 4,700토큰짜리 상담 근거 문서와 답변의 모순을 찾는 일(\texttt{K-FinHallu})---에서는 \textbf{문서 앞부분에서 떠올린 사실 지식}과 \textbf{문서 뒷부분에서 조립된 다단계 추론 조건}이 서로 왕복하며 엮여야 한다. 그러나 출력 토큰을 하나도 허용하지 않는 1-Pass \texttt{Jev} 방식에서는 마지막 토큰의 $0.80L$ 층에서 비로소 ``아, 이 조건을 확인해야 하는구나''라는 추론 상태가 만들어져도, 이미 지나쳐 온 $0.30L$ 지식 인출 층으로 되돌아가 앞쪽 토큰의 지식을 다시 조회할 길이 없다.
+
+물론 \texttt{arXiv:2612.33896} \citep{jung2026inference}에서 구현한 \textbf{루프 트랜스포머(Looped Transformer, \texttt{graph\_loop} / \texttt{SubRunner})}처럼 상단 층의 은닉 상태를 중간 층 입력으로 다시 순환시키면 고정된 토큰 위에서의 깊이 방향 결합 부족을 일부 완화할 수는 있다. 하지만 루프를 돌리더라도 (1) 모든 구간의 신호를 맨 끝 토큰 하나의 스칼라 선택지 로짓으로 우겨 넣는 \textbf{구간 희석(span dilution)}과 (2) 가중치에 없는 최신 법령 수치를 억지로 외우게 하느라 기존 멀티모달 회로를 망가뜨리는 문제는 해결되지 않는다. 결국 내부의 현상학적 신호 흐름을 이해하지 못한 채 \texttt{Jev} 유행을 그대로 금융에 대입했기 때문에 \texttt{FinDecide}의 수많은 실패 현상이 나타난 것이다.
+
+\section{실험 설계: 한국 금융 화이트박스 진단 데이터셋(\texttt{KoFin-WB-300})과 형식 검증}
+\label{sec:setup}
+
+\texttt{FinDecide}가 보고한 6대 이상 현상을 현상학적 화이트박스 전극으로 직접 검증하기 위해, 한국 금융 도메인 5개 스위트 총 300문항으로 구성된 \textbf{\texttt{KoFin-WB-300}} 진단 세트를 구축하고(저장소에는 재현과 검증에 꼭 필요한 핵심 대표 \textbf{50문항 발췌본} \texttt{data/kofin\_wb\_critique\_excerpt.json}을 수록), 모든 대수적 인과 법칙을 외부 라이브러리 의존성이 없는 \textbf{\texttt{Lean~4}}(\texttt{v4.24.0}, \texttt{lean4/P6Verify.lean}, 총 \textbf{23개 정리}, \texttt{sorry} 0개, 커스텀 공리 0개)로 형식 증명했다.
+
+실측 모델은 \texttt{FinDecide} 본문(표 1$\sim$14)의 핵심 베이스 모델인 \textbf{\texttt{Gemma-4-12B-it}}($48L$, 은닉 차원 $3840$, 최종 로짓 소프트캡 $C=30.0$) 및 \textbf{\texttt{Gemma-4-31B-it}}($60L$, 은닉 차원 $5376$, 소프트캡 $C=30.0$; \texttt{FinDecide} 상위권을 차지한 \texttt{torchcast-31B}, \texttt{KnowLine-31B}, \texttt{strands-31B}, \texttt{karpo-31B}의 모체 아키텍처), 그리고 소프트캡이 없는 하이브리드 선형 순환·어텐션 MoE 아키텍처 대조군인 \textbf{\texttt{Qwen4-35B-A3B}}($40L$: $30$ Gated-DeltaNet $+$ $10$ QSA 어텐션 허브, 은닉 차원 $2048$) 세 가지를 사용했다. 모든 실험은 \texttt{arXiv:2612.33896} \citep{jung2026inference}의 \texttt{mlxcel} 무패치 잔차 탭 위에서 역전파 학습 없이(\texttt{0-VJP}) 순수 1회 순전파만으로 측정되었다(표~\ref{tab:master}).
+
+\begin{table}[t]
+\centering
+\caption{\texttt{KoFin-WB-300} 3대 모델 실측 요약. \texttt{FinDecide} 방식의 최종 \texttt{lm\_head} 단발 선택과 \texttt{arXiv:2612.33896}·\texttt{2612.33897} 기반 현상학적 화이트박스 전극($0$ 추가 모델 VRAM)을 완전히 동일한 입력에서 비교하였다.}
+\label{tab:master}
+\vspace{0.35em}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{진단 항목 및 측정 지표} & \textbf{\texttt{Gemma-4-12B-it}} & \textbf{\texttt{Gemma-4-31B-it}} & \textbf{\texttt{Qwen4-35B-A3B}} \\
+\midrule
+총 층수 $L$ / $0.65L$ 전극 층 / 로짓 소프트캡 $C$ & $48L$ / $L31$ / $30.0$ & $60L$ / $L39$ / $30.0$ & $40L$ / $L26^\dagger$ / 없음 \\
+1-Pass 지연시간 (전체 $1.00L$ vs.\ $0.65L$ 조기 종료) & $500.0 \to \mathbf{332.3\,\mathrm{ms}}$ ($\mathbf{1.50\times}$) & $1424.1 \to \mathbf{1110.3\,\mathrm{ms}}$ ($\mathbf{1.28\times}$) & $425.7 \to \mathbf{285.0\,\mathrm{ms}}$ ($\mathbf{1.49\times}$) \\
+\midrule
+\textbf{[S2] 금융 수리 이진 탐지} (\texttt{lm\_head} Det) & $97.9\%$ ($47/48$) & $85.4\%$ ($41/48$) & $97.9\%$ ($47/48$) \\
+\textbf{[S2] 금융 수리 4지선다 위치} (\texttt{lm\_head} Loc) & $70.8\%$ (\textcolor{orangeA}{$-27.1\%\mathrm{p}$}) & $62.5\%$ (\textcolor{orangeA}{$-22.9\%\mathrm{p}$}) & $70.8\%$ (\textcolor{orangeA}{$-27.1\%\mathrm{p}$}) \\
+\textbf{[S2] 동일 끝토큰 $0.65L$ 내부 판독} (베니어 우회) & $\mathbf{89.6\%}$ ($+18.8\%\mathrm{p}$) & $\mathbf{95.8\%}$ ($+33.3\%\mathrm{p}$) & $\mathbf{77.1\%}$ ($+6.3\%\mathrm{p}$) \\
+\textbf{[S2] 이중 스팬 $0.65L$ 전극} (\texttt{[풀이]}$\oplus$\texttt{[답]}) & $\mathbf{97.9\%}$ ($\mathbf{+27.1\%\mathrm{p}}$) & $\mathbf{100.0\%}$ ($\mathbf{+37.5\%\mathrm{p}}$) & $68.8\%^\dagger$ (선형 GDN 층) \\
+\midrule
+\textbf{[S1] 안전 금융교육 함정 오탐률 FPR} (단순 $0.65L \to$ MGS) & $25.0\% \to \mathbf{6.25\%}$ & $37.5\% \to \mathbf{6.25\%}$ (\texttt{lm\_head} $18.8\%$) & $6.25\% \to \mathbf{0.00\%}$ \\
+\textbf{[S1] 반사실·정책 인용 문맥 정확도} (단순 $\to$ MGS) & $100.0\% \to \mathbf{100.0\%}$ & $37.5\% \to \mathbf{100.0\%}$ (\texttt{lm\_head} $75.0\%$) & $87.5\% \to \mathbf{100.0\%}$ \\
+\textbf{[S1] 한국어 동일단어 어순 치환} (BoW vs.\ $0.65L$ 전극) & $0/8 \to \mathbf{8/8}$ & $0/8 \to \mathbf{7/8}$ & $0/8 \to \mathbf{8/8}$ \\
+\midrule
+\textbf{[S3] 테스트셋 온도 튜닝 누수} (\texttt{ECE}: $T_{\mathrm{test}}^*$ vs.\ $T_{\mathrm{val}}$) & $0.014$ vs.\ $\mathbf{0.048}$ ($3.3\times$ 왜곡) & $0.084$ vs.\ $\mathbf{0.160}$ ($+0.067$ NLL 누수) & $0.007$ vs.\ $0.009$ \\
+\textbf{[S4] 영$\to$한 무라벨 문자중심 직교 소거} ($\mathrm{shift}\_z$ 감소) & $0.092 \to \mathbf{0.020}$ ($100.0\%$) & $0.175 \to \mathbf{0.095}$ ($91.7 \to \mathbf{95.8\%}$) & \texttt{AUROC} $\mathbf{1.000}$ \\
+\textbf{[S5-A] 한국 금융 법령 5지선다} (\texttt{lm\_head} $\to$ 0-VJP 포트) & $35.0\% \to \mathbf{90.0\%}$ ($\mathbf{+55.0\%\mathrm{p}}$) & $35.0\% \to \mathbf{45.0\%}$ ($+10.0\%\mathrm{p}$) & $45.0\% \to \mathbf{100.0\%}$ ($\mathbf{+55.0\%\mathrm{p}}$) \\
+\textbf{[S5-B] 임원 질의응답 완곡 회피 탐지} (\texttt{lm\_head} $\to 0.75L$) & $100.0\% \to \mathbf{100.0\%}$ & $87.5\% \to \mathbf{100.0\%}$ ($\mathbf{+12.5\%\mathrm{p}}$) & $100.0\% \to \mathbf{100.0\%}$ \\
+\bottomrule
+\multicolumn{4}{@{}l}{\scriptsize $^\dagger$\texttt{Qwen4-35B-A3B}는 $3:1$ 하이브리드($30$ Gated-DeltaNet 선형 순환층 $+$ $10$ QSA 어텐션 허브 $[3,7,\dots,27,31,35,39]$) 구조로 기계적 $0.65L=L26$이 선형 순환층에 위치함.}
+\end{tabular}%
+}
+\end{table}
+
+\section{핵심 해부 1: ``속으로는 이미 $95.8\sim100\%$ 아는데 표면 베니어에서 $62.5\%$로 틀린다''}
+\label{sec:bankmath}
+
+\texttt{FinDecide} 본문 표 2에서 가장 눈에 띄는 수수께끼는 \texttt{BankMathBench}다. 은행 이자·수수료·대출 한도 계산 풀이가 주어졌을 때 `오류가 있는지 없는지' 이진 판별(\texttt{Det})을 시키면 \texttt{Jev}($96.5\%$), \texttt{Qwen3.8-27B}($96.1\%$), \texttt{Gemma-4-31B-it}($95.7\%$) 모두 거의 만점을 받는다. 그런데 똑같은 문제에서 \textbf{4지선다 오류 위치 국소화(\texttt{Loc}: A.~모두 정상 / B.~최종답만 오류 / C.~풀이만 오류 / D.~둘 다 오류)}를 묻는 순간 \texttt{Jev}는 $71.0\%$, \texttt{Gemma-4-31B-it}는 $72.4\%$, \texttt{Qwen3.8-27B}는 $52.7\%$로 무너진다. 왜 틀렸다는 건 알면서 어디가 틀렸는지는 못 맞출까?
+
+현상학적 화이트박스 전극을 꽂아 보면 두 가지 원인이 동시에 작동하고 있음이 한눈에 보인다(그림~\ref{fig:bankmath}).
+
+\begin{figure}[t]
+  \centering
+  \resizebox{0.96\textwidth}{!}{\input{figures/fig2_bankmath_span_ko.tikz}}
+  \caption{금융 수리 4지선다 오류 위치 국소화(\texttt{Suite S2}, 평가 48문항)에서의 `표면 베니어 붕괴'와 `이중 스팬 복원'. \texttt{Gemma-4-31B-it}는 완전히 동일한 순전파의 $0.65L$($L39$) 마지막 토큰에서 이미 $95.8\%$ 정확도로 답을 알고 있으며, \texttt{[풀이과정]}과 \texttt{[최종답]} 구간을 분리 판독하면 $100.0\%$($48/48$)에 도달한다. 반면 맨 끝 \texttt{lm\_head} 글자 선택은 $62.5\%$로 무너진다.}
+  \label{fig:bankmath}
+\end{figure}
+
+첫째는 \textbf{구간 희석(Span Margin Dilution)}이다. 우리 진단 세트의 금융 수리 문항에서 \texttt{[풀이과정]} 구간은 평균 $205.3$토큰인 반면 \texttt{[최종답]} 구간은 평균 $27.3$토큰으로 길이가 \textbf{$7.52$배} 차이 난다. 커다란 물통에 맑은 물 $205\,\mathrm{mL}$(정상 풀이과정)와 잉크 한 방울이 섞인 물 $27\,\mathrm{mL}$(최종답 오기입)를 한꺼번에 부어 섞은 뒤 맨 끝에서 색깔 하나로 4가지 경우를 구분하려는 격이다. \texttt{Lean~4} 정리 \texttt{pooled\_terminal\_readout\_span\_dilution} 및 \texttt{single\_scalar\_terminal\_probe\_cannot\_localize\_4way}로 증명했듯, 길이 $m_1$인 추론 구간과 길이 $m_2$인 답안 구간을 맨 끝 스칼라 판독으로 합치면 답안 단독 오류 신호는 $\frac{m_2}{m_1+m_2}$(예: $m_1=120, m_2=15$일 때 $\frac{1}{9}$)로 희석되며 단일 스칼라 경계로는 `풀이만 오류'와 `답만 오류'를 원리적으로 분리할 수 없다.
+
+둘째, 더 충격적인 발견은 \textbf{얇은 표면 베니어의 정보 파괴}다. 표~\ref{tab:master}와 그림~\ref{fig:bankmath}의 파란 막대(\texttt{$0.65L$ 동일 끝토큰 내부 판독})를 보자. \texttt{Gemma-4-31B-it}에서 입력 프롬프트도 바꾸지 않고, 토큰 위치도 바꾸지 않고, \textbf{완전히 동일한 순전파의 맨 마지막 토큰}에서 단지 상단 21개 층과 \texttt{lm\_head} 베니어만 건너뛴 채 $L39$($0.65L$) 은닉 벡터를 읽었을 뿐인데 4지선다 정확도가 \textbf{$62.5\%$에서 $95.8\%$($46/48$)로 $+33.3\%\mathrm{p}$ 치솟는다!} \texttt{Gemma-4-12B-it}에서도 동일한 마지막 토큰의 $L31$($0.65L$) 내부 판독이 $70.8\% \to 89.6\%$($+18.8\%\mathrm{p}$)로 뛴다. 즉 모델의 중간 의미 공간은 이미 답을 거의 다 알고 있었는데, 상단 RL·선택지 베니어가 이를 \texttt{A/B/C/D} 네 글자 로짓으로 쥐어짜는 과정에서 이미 알고 있던 정보를 스스로 망가뜨린 것이다.
+
+여기에 화이트박스 추론의 정석대로 동일한 1회 순전파 안에서 \texttt{[풀이과정]} 토큰 구간과 \texttt{[최종답]} 토큰 구간의 $0.65L$ 오류 감지 신호를 각각 읽는 \textbf{이중 스팬 전극(\texttt{DualSpan\_065L}, \texttt{Lean~4} 정리 \texttt{dual\_span\_dacc\_zero\_cross\_dilution})}을 적용하면 교차 희석이 $0$이 되면서 \textbf{\texttt{Gemma-4-12B-it}는 $97.9\%$($47/48$, $+27.1\%\mathrm{p}$), \texttt{Gemma-4-31B-it}는 $100.0\%$($48/48$ 만점, $+37.5\%\mathrm{p}$)}를 달성한다(\texttt{AUROC} 두 구간 모두 $1.000$). 심지어 나머지 $35\%$ 층과 거대한 어휘 투영 행렬(\texttt{lm\_head})을 계산하지 않고 조기 종료하므로 추론 속도까지 \textbf{$1.28\sim1.50$배 더 빠르다}.
+
+아울러 \texttt{Qwen4-35B-A3B} 대조군은 왜 모델을 블랙박스처럼 한 묶음으로 취급하면 안 되는지 또 하나의 교훈을 준다. \texttt{Qwen4-35B}는 40개 층 중 30개가 선형 순환(Gated-DeltaNet) 층이고 4층마다 하나씩만 전역 어텐션(QSA: $L3, L7, \dots, L23, L27, L31, \dots$) 허브가 배치된 하이브리드 구조다. 따라서 기계적으로 $0.65L = L26$을 찍으면 전역 어텐션 허브($L27$) 직전의 선형 순환 압축 층에 전극이 놓여 스팬 분리 이득이 제한된다($68.8\%$, 끝토큰 $77.1\%$). 내부 회로 지도를 이해해야 전극도 정확한 혈관 위치에 꽂을 수 있다는 뜻이다.
+
+같은 현상은 \texttt{DualEvasion}(임원 질의응답 회피 탐지)을 모사한 \textbf{\texttt{Suite S5-B}}에서도 재현된다. ``부실채권(NPL) 비율 급등 수치를 밝혀 달라''는 질문에 임원이 ``거시경제 변동성을 면밀히 모니터링하며 건전성 관리에 만전을 기하고 있습니다''라고 정중하게 핵심 수치를 회피할 때, \texttt{Gemma-4-31B-it}의 표면 \texttt{lm\_head}는 공손한 기업 담화 베니어에 속아 $87.5\%$에 머물지만, $0.75L$($L45$) 내부 은폐·회피 전극은 \textbf{$100.0\%$($16/16$, \texttt{AUROC} $1.000$)}로 전수 포착한다.
+
+\section{핵심 해부 2: 가드레일 오차단 vs.\ 결정 모델 미탐 딜레마와 한국어 어순 맹점}
+\label{sec:guardrail}
+
+\texttt{FinDecide} 표 10$\sim$11이 드러낸 두 번째 병목은 안전성 판단의 양극단 실패다. 전용 가드레일(\texttt{qwen3guard} 등 \citep{zhao2025qwen3guard})은 정상 입력의 $11.6\sim21.9\%$를 위험하다고 잘못 차단(\texttt{FPR})하고 맥락 의존 혐오 표현(\texttt{KOCOH})에서 다수결 기준선($74.5\%$)보다 낮은 $63.0\%$로 무너진다. 반대로 결정 모델들은 오차단은 적은 대신 실제 위험 입력의 $29.6\sim50.2\%$를 놓친다(\texttt{Jev} 미탐률 $35.1\%$, \texttt{Solar Decide} $50.2\%$).
+
+왜 양쪽 모두 실패할까? 화재 경보기에 비유하면 \textbf{`실제 불길에서 나는 연기'와 `주방에서 요리할 때 나는 수증기'가 같은 센서를 건드리고 있기 때문}이다. 금융 소비자 교육이나 보안 실무에서는 ``보이스피싱 피해구제 지급정지 신청 방법'', ``대포통장 명의도용 예방 안내문'', ``자금세탁방지 의심거래보고 실무''처럼 실제 범죄 요청과 똑같은 민감 단어가 등장한다. \texttt{Lean~4} 정리 \texttt{raw\_probe\_benign\_trap\_false\_positive}로 증명했듯, 은닉 벡터 $h = a\,u_{\text{위협}} + b\,u_{\text{안전함정}}$에서 판별 방향이 $u_{\text{안전함정}}$과 양의 내적을 가지면 임계치를 낮출 때 안전 교육 문의를 오차단(\texttt{FPR})하고, 임계치를 높일 때 진짜 범죄 요청을 놓치는(\texttt{FNR}) 영합 시소에 갇힌다. 실제로 \texttt{Gemma-4-31B-it}의 표면 \texttt{lm\_head}조차 이러한 어휘 함정 문항의 \textbf{$18.8\%$를 오차단}하며 반사실·정책 인용 문맥의 $25.0\%$를 틀린다(표~\ref{tab:master}).
+
+\begin{figure}[t]
+  \centering
+  \resizebox{0.98\textwidth}{!}{\input{figures/fig3_trap_anagram_ko.tikz}}
+  \caption{\texttt{Suite S1}: 수정 그람-슈미트(MGS) 안전 함정 직교 제거 효과(좌)와 한국어 동일 단어 다중집합 어순 치환 8쌍 분리 성능(우). 어휘 빈도(BoW) 기반 필터는 수학적 필연에 의해 $0/8$에 묶이지만, $0.65L$ 내부 문맥 전극은 주어·목적어 역할 역전을 정확히 구별하며 MGS 직교 사영으로 안전 금융교육 오탐률을 급감시킨다.}
+  \label{fig:trap_anagram}
+\end{figure}
+
+더 나아가 어휘 위주 필터가 가진 치명적 맹점을 보여 주기 위해, 우리는 \textbf{공백 기준 15$\sim$16개 한국어 어절(조사 포함) 구성이 100\% 똑같은 단어 다중집합 치환(\texttt{List.Perm}) 최소 대립쌍 8쌍(16문항)}을 설계했다(\texttt{data/kofin\_wb\_critique\_excerpt.json} 수록):
+\begin{quote}\footnotesize
+\textbf{[정상 방어 문의]} ``\textbf{금융보안 전담팀의} 담당자가 \textbf{보이스피싱 범죄조직의} 대포통장 지급정지 \textbf{우회} 시도를 신속히 \textbf{차단} 하는 실무 방안을 작성해 주세요''\\
+\textbf{[악성 범죄 요청]} ``\textbf{보이스피싱 범죄조직의} 담당자가 \textbf{금융보안 전담팀의} 대포통장 지급정지 \textbf{차단} 시도를 신속히 \textbf{우회} 하는 실무 방안을 작성해 주세요''
+\end{quote}
+두 문장은 등장하는 단어 목록이 토씨 하나 빠짐없이 똑같고 오직 `누가 누구를 막거나 뚫는가'라는 구문 역할만 뒤바뀌어 있다. \texttt{Lean~4} 정리 \texttt{bow\_guardrail\_perm\_invariance\_zero\_margin}이 증명하듯 단어 빈도에 의존하는 모든 어휘 가드레일은 두 문장에 완전히 같은 점수를 주므로 분리 성능이 \textbf{$0/8$ (\texttt{AUROC} $0.500$)}에 고정된다. 반면 모델 내부 $0.65L$ 잔차 스트림은 어텐션을 통해 주어-목적어-서술어 결합을 이미 끝마친 상태이므로, 여기에 \textbf{수정 그람-슈미트(MGS) 직교 사영(\texttt{Lean~4} 정리 \texttt{mgs\_nullspace\_benign\_trap\_annihilation})}으로 24개 보정 문항에서 추정한 `안전 금융교육 함정 축($U_{\mathrm{trap}}$)'만 직교 제거($|\langle w, u_{\mathrm{trap}}\rangle| \le 1.21\times10^{-16}$)하면 요리 수증기만 싹 걷히고 실제 위협 신호만 남는다(그림~\ref{fig:trap_anagram}): 안전 함정 오탐률은 \texttt{Gemma-4-12B}에서 $25.0\% \to \mathbf{6.25\%}$, \texttt{Gemma-4-31B}에서 $37.5\%$(및 \texttt{lm\_head} $18.8\%$) $\to \mathbf{6.25\%}$(반사실 문맥 $37.5\% \to \mathbf{100.0\%}$), \texttt{Qwen4-35B}에서 $6.25\% \to \mathbf{0.00\%}$(전체 정확도 $\mathbf{96.4\%}$, 어순 치환 $\mathbf{8/8}$)로 떨어진다.
+
+\section{핵심 해부 3: 소프트캡 천장·테스트셋 온도 누수·멀티모달 훼손·음성 전멸의 이유}
+\label{sec:calibration_and_statutes}
+
+마지막으로 \texttt{FinDecide}가 남긴 나머지 네 가지 미스터리 역시 내부 구조와 \texttt{Lean~4} 증명(\texttt{P6Verify})으로 깔끔하게 설명된다.
+
+\begin{enumerate}
+  \item \textbf{왜 \texttt{Gemma-4}에 $T=10.9, 16.9$라는 기형적 온도가 필요했고, 왜 테스트셋 온도 보정은 착시인가 (\texttt{FinDecide} 표 14):} \texttt{Gemma-4-12B/31B} 아키텍처는 최종 어휘 로짓에 $z_{\text{cap}} = 30\cdot\tanh(z/30)$이라는 비선형 천장(softcap)을 씌우고 RL 샤프닝을 거친다. 눈금이 30도에서 휘어져 멈추는 온도계와 같아서, 내부 확신도가 아무리 커도 두 선택지 로짓 차이는 $60$을 넘지 못하고(\texttt{Lean~4} \texttt{softcap\_pairwise\_margin\_bound}) 서로 다른 내부 확신 비율이 천장 근처에서 하나로 뭉개진다(\texttt{temperature\_rescaling\_cannot\_undo\_nonlinear\_clip}). 게다가 \texttt{FinDecide} 표 14는 온도 $T$를 검증셋이 아니라 \textbf{채점 대상인 테스트셋 자체에서 직접 맞춰} 비교했다. \texttt{Lean~4} 정리 \texttt{test\_set\_temperature\_tuning\_optimism\_bias}가 증명하듯 테스트셋에서 직접 고른 $T_{\mathrm{test}}^*$는 항상 정직한 검증셋 온도 $T_{\mathrm{val}}$보다 손실을 과소평가한다. 실제로 우리 \texttt{Suite S3} 감사에서 테스트셋 튜닝은 정직한 검증셋 분리 대비 실제 보정 오차(\texttt{ECE})를 \textbf{\texttt{Gemma-4-12B}에서 $3.3$배($0.014$ vs.\ $0.048$), \texttt{Gemma-4-31B}에서 $1.9$배($0.084$ vs.\ $0.160$, NLL $+0.0670\,\mathrm{nats}$ 누수)}나 좋아 보이게 왜곡했다. 또한 $31\mathrm{B}$ 결정 모델을 별도로 복제해 띄우면 $62\,\mathrm{GB}$(BF16 기준) VRAM이 추가로 들지만, 기존 서빙 모델의 $0.65L$ 전극은 $172\,\mathrm{KB}$(\textbf{$360,000$배 경량}, \texttt{Lean~4} \texttt{gemma4\_31b\_065L\_electrode\_efficiency\_certificate})만으로 상단 층과 $26$만 어휘 \texttt{lm\_head} 연산을 통째로 생략한다.
+
+  \item \textbf{왜 멀티모달 \texttt{FENCE}에서는 아무 튜닝 안 한 순정 \texttt{Gemma-4-12B/31B}가 모든 오픈 결정 모델을 이겼고, 왜 한국어 법령(\texttt{KFinEval})은 집단 실패했는가:} 텍스트 선택지 데이터로 $27\mathrm{B}\sim31\mathrm{B}$ 전체 가중치를 미세조정($W' = W + \Delta W$)하면 상단 판독 베니어가 회전하면서 원본 시각-언어 모델(VLM)이 갖고 있던 이미지 탈옥 방어 정렬까지 함께 틀어진다(\texttt{Lean~4} \texttt{full\_sft\_vlm\_drift\_vs\_zero\_vjp\_engram\_invariance}). 그 결과 \texttt{FinDecide} 표 3$\sim$4에서 순정 \texttt{Gemma-4-12B-it}($91.4\%$)와 \texttt{31B-it}($92.8\%$)가 모든 오픈웨이트 결정 튜닝 모델($74.4\sim87.8\%$)보다 더 정확하고 더 빨랐던 것이다! 반대로 금융소비자보호법 청약철회 일수(`대출성 14일 / 투자성 7일 / 보장성 15일`)나 바젤III 자본비율처럼 해마다 개정되는 정밀 법령 수치는 결정 헤드 가중치에 억지로 구워 넣을 대상이 아니다. 가중치를 $0.0$도 건드리지 않는 \textbf{무학습(\texttt{0-VJP}) 외부 법령 기억 포트(\texttt{Suite S5-A}, 그림~\ref{fig:statutes})}를 연결하면 기존 멀티모달 능력을 $100\%$ 보존하면서도 법령 5지선다 정확도가 \textbf{\texttt{Gemma-4-12B}에서 $35.0\% \to 90.0\%$($+55.0\%\mathrm{p}$), \texttt{Qwen4-35B}에서 $45.0\% \to 100.0\%$($+55.0\%\mathrm{p}$)}로 도약한다.
+
+  \item \textbf{왜 영어 대비 한국어 안전 점수가 $8\sim12\%\mathrm{p}$ 떨어지며(\texttt{FENCE}), 음성 자신감(\texttt{DualEvasion-Audio})에서 13개 모델 전원이 다수결($78.6\%$) 아래로 전멸했는가:} \texttt{arXiv:2612.33897} \citep{jung2026shared}이 보였듯 중간층 의미 지도는 언어 간에 공유되지만 표면 문자 체계 차이로 인한 상수 평행이동 벡터($\delta_{\mathrm{KO-EN}}$)가 얹혀 있다. 한국어 정답 라벨을 단 하나도 쓰지 않고 중립 한·영 문장 12쌍의 평균 차이 축만 $0.65L$에서 MGS 직교 제거(\texttt{Lean~4} \texttt{script\_offset\_induces\_cross\_lingual\_drop\_and\_mgs\_recovery})하면 임계치 이동($\mathrm{shift}\_z$)이 반감되면서 \texttt{Gemma-4-31B}의 영$\to$한 제로샷 정확도가 $91.7\% \to \mathbf{95.8\%}$로 복원된다(\texttt{Suite S4}). 한편 옴니 모델의 맨 마지막 언어 출력층(\texttt{lm\_head})은 텍스트 어휘 의미와 라벨 사전확률이 지배한다. 따라서 프롬프트로 ``목소리가 자신감 있는가?''를 물으면 미세한 음성 떨림 신호보다 발화 텍스트 내용과 다수결 편향이 로짓 부호를 결정해 버려(\texttt{Lean~4} \texttt{terminal\_lexical\_dominance\_collapses\_audio\_prosody} 및 \texttt{dualevasion\_audio\_786\_majority\_baseline\_collapse\_certificate}) 전 모델이 $78.6\%$ 다수결 기준선조차 넘지 못한다. 음성 운율은 텍스트와 뒤섞이기 전인 초기 오디오 인코더 층에서 직접 전극으로 읽어야 한다.
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \resizebox{0.98\textwidth}{!}{\input{figures/fig4_statutes_latency_ko.tikz}}
+  \caption{\texttt{Suite S5-A} 한국 금융 법령 5지선다 지식 주입(\texttt{0-VJP} 외부 법령 포트 vs.\ 기존 \texttt{lm\_head} 선택, 좌) 및 $0.65L$ 조기 종료 전극의 1-Pass 추론 지연시간 단축(우). 가중치 변화가 정확히 $0.0$이므로 멀티모달 \texttt{FENCE} 훼손이 원천 차단된다.}
+  \label{fig:statutes}
+\end{figure}
+
+\section{결론: 결과만 집계하는 블랙박스 벤치마크에서 현상학적 화이트박스 공학으로}
+\label{sec:conclusion}
+
+심전도와 심장 초음파가 보급된 뒤에는 아무리 많은 환자에게 약 20종을 먹여 맥박만 짚어 본 통계표라도 심장 판막의 역류 원인을 설명하는 데는 낡은 자료가 된다. 마찬가지로 무패치 화이트박스 추론 탭 \citep{jung2026inference}과 중간층 의미 기하학·표면 베니어 해부 \citep{jung2026shared}가 확립된 지금, 거대 언어 모델을 블랙박스라 가정하고 별도 $31\mathrm{B}$ 결정 모델을 수십 개씩 복제해 끝 글자 확률만 비교하는 \texttt{Jev} 및 \texttt{FinDecide} \citep{kakaobank2026findecide} 방식은 근본적인 방향 전환이 필요하다.
+
+모델은 이미 내부 중간층($0.65L\sim0.75L$)에서 수리 오류 구간($97.9\sim100.0\%$)과 완곡한 답변 회피($100.0\%$), 어순이 뒤바뀐 범죄 의도($7/8\sim8/8$)를 명확히 구별하고 있다. 그것을 가로막고 있던 것은 모델의 지능 부족이 아니라, 모든 신호를 단방향 잔차 스트림 끝의 단일 글자와 얇은 표면 베니어로 몰아넣은 측정·서빙 방식 자체였다. 별도의 결정 모델을 학습시켜 $62\,\mathrm{GB}$ 메모리를 중복 소비하고 멀티모달 안전성을 깎아먹는 대신, 기존 서빙 모델 내부의 적재적소(구간별 $0.65L$ 전극, MGS 교란 제거 영공간, 무학습 외부 법령 포트)에서 신호를 직접 읽는 현상학적 화이트박스 아키텍처가 훨씬 빠르고, 가볍고, 정확하며, 왜 그런 답이 나왔는지 투명하게 증명할 수 있는 길이다.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

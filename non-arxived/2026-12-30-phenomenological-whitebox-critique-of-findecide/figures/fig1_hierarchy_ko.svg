@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif">
+  <rect width="960" height="440" fill="#FFFFFF"/>
+  <text x="480" y="34" text-anchor="middle" font-size="16.5" font-weight="700" fill="#1A1A1A">충돌하지 않는 두 과학적 설명 계층(근원 미시 vs 현상 화이트박스)과 청진기 이전의 블랙박스 평가</text>
+
+  <!-- Column headers -->
+  <rect x="36" y="54" width="424" height="34" rx="6" fill="#EEF3F8" stroke="#0072B2" stroke-width="1.2"/>
+  <text x="248" y="76" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0072B2">의학·심장생리학 (이미 확립된 이원 설명 체계)</text>
+
+  <rect x="500" y="54" width="424" height="34" rx="6" fill="#EEF7F4" stroke="#009E73" stroke-width="1.2"/>
+  <text x="712" y="76" text-anchor="middle" font-size="13.5" font-weight="700" fill="#009E73">대규모 언어 모델 (비어 있던 현상학적 중간 계층의 복원)</text>
+
+  <!-- Layer 1 -->
+  <rect x="36" y="104" width="424" height="76" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-width="1.3"/>
+  <text x="54" y="130" font-size="13.5" font-weight="700" fill="#1E293B">1. 근원적 미시 계층 (세포·이온·화학 매커니즘)</text>
+  <text x="54" y="156" font-size="12" fill="#475569">Na+/K+/Ca2+ 이온 채널, 심근 수축 단백질, 활동전위 화학 반응</text>
+
+  <rect x="500" y="104" width="424" height="76" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-width="1.3"/>
+  <text x="518" y="130" font-size="13.5" font-weight="700" fill="#1E293B">1. 근원적 미시 계층 (교과서 수식 매커니즘)</text>
+  <text x="518" y="156" font-size="12" fill="#475569">QK^T/sqrt(d_k) 어텐션 행렬곱, RoPE 회전, SwiGLU 및 역전파 수식</text>
+
+  <!-- Harmony banner -->
+  <rect x="140" y="189" width="680" height="24" rx="12" fill="#E6F4EA" stroke="#009E73" stroke-width="1"/>
+  <text x="480" y="205" text-anchor="middle" font-size="11.5" font-weight="700" fill="#006B4E">상호 보완·비충돌 계층 (미시 수식 원리 &lt;-&gt; 실행 중 내부 회로·신호 흐름 관측)</text>
+
+  <!-- Layer 2 (Highlighted White-Box) -->
+  <rect x="36" y="222" width="424" height="84" rx="8" fill="#EBF5FF" stroke="#0072B2" stroke-width="2.2"/>
+  <text x="54" y="249" font-size="13.5" font-weight="700" fill="#005587">2. 현상학적 화이트박스 계층 (심전도·초음파 실시간 관측)</text>
+  <text x="54" y="276" font-size="12" fill="#1E3A5F">전극(ECG)과 초음파로 박동 리듬·판막 개폐·혈류 흐름을 실시간 해부</text>
+
+  <rect x="500" y="222" width="424" height="84" rx="8" fill="#E6F7F1" stroke="#009E73" stroke-width="2.2"/>
+  <text x="518" y="249" font-size="13.5" font-weight="700" fill="#006B4E">2. 현상학적 화이트박스 계층 (arXiv:2612.33896, 2612.33897)</text>
+  <text x="518" y="276" font-size="11.6" fill="#134E3A">0.65L 내부 전극으로 의미 지도·구간별 오류·문맥 직교 분리 실시간 판독 (추가 모델 VRAM 0)</text>
+
+  <!-- Layer 3 (Outdated Black-Box) -->
+  <rect x="36" y="324" width="424" height="76" rx="8" fill="#FFF5F0" stroke="#D55E00" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="54" y="350" font-size="13" font-weight="700" fill="#B34700">낡은 방식: 청진기 없는 표면 증상 시행착오</text>
+  <text x="54" y="375" font-size="11.6" fill="#6B2D00">내부 신호 관측 없이 약 20종을 먹여보고 숨찬 횟수만 집계</text>
+
+  <rect x="500" y="324" width="424" height="76" rx="8" fill="#FFF5F0" stroke="#D55E00" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="518" y="350" font-size="13" font-weight="700" fill="#B34700">낡은 방식: 블랙박스 결정 벤치마크 (FinDecide, 2612.40210)</text>
+  <text x="518" y="375" font-size="11.4" fill="#6B2D00">31B 모델 20종 복제 튜닝(+62 GB VRAM) 후 맨 끝 A/B/C/D 글자 확률만 표면 집계</text>
+
+  <text x="480" y="424" text-anchor="middle" font-size="11.5" font-weight="600" fill="#B34700">표면 글자(lm_head)만 읽을 때 생기는 착시: 구간 희석, 어휘 함정, 30*tanh(z/30) 천장 왜곡</text>
+</svg>

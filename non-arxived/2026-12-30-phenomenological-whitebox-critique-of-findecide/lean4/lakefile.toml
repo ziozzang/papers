@@ -1,0 +1,9 @@
+name = "findecide_critique_verify"
+version = "1.0.0"
+defaultTargets = ["P6VerifyCheck"]
+
+[[lean_lib]]
+name = "P6Verify"
+
+[[lean_lib]]
+name = "P6VerifyCheck"

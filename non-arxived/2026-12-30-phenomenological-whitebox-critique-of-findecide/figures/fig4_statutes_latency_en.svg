@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 375" width="960" height="375" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif">
+  <rect width="960" height="375" fill="#FFFFFF"/>
+  <text x="480" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#1A1A1A">Korean Financial Statutory QA (Zero-VJP Port vs. Frozen Choice) &amp; 0.65L Early-Exit Speedup</text>
+
+  <text x="245" y="58" text-anchor="middle" font-size="12.5" font-weight="700" fill="#006B4E">Panel A: KFinEval-Style Statutory 5-Choice Accuracy (%)</text>
+  <text x="715" y="58" text-anchor="middle" font-size="12.5" font-weight="700" fill="#005587">Panel B: 1-Pass Decision Latency (ms/item, Lower is Faster)</text>
+
+  <rect x="60" y="70" width="12" height="12" fill="#94A3B8"/><text x="77" y="81" font-size="10.8" fill="#334155">1-Pass lm_head Choice (0 Extra Knowledge)</text>
+  <rect x="265" y="70" width="12" height="12" fill="#009E73"/><text x="282" y="81" font-size="10.8" font-weight="700" fill="#006B4E">0-VJP Statutory Port (0.0 Weight Drift)</text>
+
+  <rect x="530" y="70" width="12" height="12" fill="#D55E00"/><text x="547" y="81" font-size="10.8" fill="#334155">Full 1.00L + lm_head</text>
+  <rect x="720" y="70" width="12" height="12" fill="#0072B2"/><text x="737" y="81" font-size="10.8" font-weight="700" fill="#005587">0.65L Early-Exit Electrode</text>
+
+  <line x1="55" y1="315" x2="455" y2="315" stroke="#334155" stroke-width="1.2"/>
+  <line x1="520" y1="315" x2="925" y2="315" stroke="#334155" stroke-width="1.2"/>
+  
+  <rect x="75" y="248.5" width="38" height="66.5" rx="3" fill="#94A3B8"/>
+  <text x="94" y="242.5" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">35%</text>
+  <rect x="119" y="144.0" width="38" height="171.0" rx="3" fill="#009E73"/>
+  <text x="138" y="138.0" text-anchor="middle" font-size="11" font-weight="700" fill="#006B4E">90%</text>
+  <text x="116" y="338" text-anchor="middle" font-size="11" font-weight="700" fill="#1A1A1A">Gemma-4-12B</text>
+
+  <rect x="205" y="248.5" width="38" height="66.5" rx="3" fill="#94A3B8"/>
+  <text x="224" y="242.5" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">35%</text>
+  <rect x="249" y="229.5" width="38" height="85.5" rx="3" fill="#009E73"/>
+  <text x="268" y="223.5" text-anchor="middle" font-size="11" font-weight="700" fill="#006B4E">45%</text>
+  <text x="246" y="338" text-anchor="middle" font-size="11" font-weight="700" fill="#1A1A1A">Gemma-4-31B</text>
+
+  <rect x="335" y="229.5" width="38" height="85.5" rx="3" fill="#94A3B8"/>
+  <text x="354" y="223.5" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">45%</text>
+  <rect x="379" y="125.0" width="38" height="190.0" rx="3" fill="#009E73"/>
+  <text x="398" y="119.0" text-anchor="middle" font-size="11" font-weight="700" fill="#006B4E">100%</text>
+  <text x="376" y="338" text-anchor="middle" font-size="11" font-weight="700" fill="#1A1A1A">Qwen4-35B-A3B</text>
+
+  
+  <rect x="540" y="251.8" width="38" height="63.2" rx="3" fill="#D55E00"/>
+  <text x="559" y="245.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B34700">500ms</text>
+  <rect x="584" y="273.0" width="38" height="42.0" rx="3" fill="#0072B2"/>
+  <text x="603" y="267.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#005587">332ms</text>
+  <text x="603" y="254.0" text-anchor="middle" font-size="10" font-weight="700" fill="#005587">(1.50x)</text>
+  <text x="581" y="338" text-anchor="middle" font-size="11" font-weight="700" fill="#1A1A1A">Gemma-4-12B</text>
+
+  <rect x="670" y="135.0" width="38" height="180.0" rx="3" fill="#D55E00"/>
+  <text x="689" y="129.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B34700">1424ms</text>
+  <rect x="714" y="174.7" width="38" height="140.3" rx="3" fill="#0072B2"/>
+  <text x="733" y="168.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#005587">1110ms</text>
+  <text x="733" y="155.7" text-anchor="middle" font-size="10" font-weight="700" fill="#005587">(1.28x)</text>
+  <text x="711" y="338" text-anchor="middle" font-size="11" font-weight="700" fill="#1A1A1A">Gemma-4-31B</text>
+
+  <rect x="800" y="261.2" width="38" height="53.8" rx="3" fill="#D55E00"/>
+  <text x="819" y="255.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B34700">426ms</text>
+  <rect x="844" y="279.0" width="38" height="36.0" rx="3" fill="#0072B2"/>
+  <text x="863" y="273.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#005587">285ms</text>
+  <text x="863" y="260.0" text-anchor="middle" font-size="10" font-weight="700" fill="#005587">(1.49x)</text>
+  <text x="841" y="338" text-anchor="middle" font-size="11" font-weight="700" fill="#1A1A1A">Qwen4-35B-A3B</text>
+
+</svg>
