@@ -9,8 +9,10 @@
 
 ## 1. arXiv Preprints (`arXiv-ed`)
 
-1. **[`arXiv:2612.33896`](https://arxiv.org/abs/2612.33896)** — *How Inference Changes LLMs from Black Box to White Box: Unified-Memory Prototyping, Zero-Patch vLLM and SGLang Plug-ins, and Cross-Engine Equivalence* (December 2026)
-2. **[`arXiv:2612.33897`](https://arxiv.org/abs/2612.33897)** — *Shared Maps, Thin Veneers, and Pinpoint Switches: The Internal Geometry of Meaning, Alignment, and Surgical Control in Language Models* (December 2026)
+### *De AI corporis fabrica: Libri Quattuor — Neo Vesalius*
+
+1. ***Liber I* — [`arXiv:2612.33896`](https://arxiv.org/abs/2612.33896)** — *How Inference Changes LLMs from Black Box to White Box: Unified-Memory Prototyping, Zero-Patch vLLM and SGLang Plug-ins, and Cross-Engine Equivalence* (December 2026)
+2. ***Liber II* — [`arXiv:2612.33897`](https://arxiv.org/abs/2612.33897)** — *Shared Maps, Thin Veneers, and Pinpoint Switches: The Internal Geometry of Meaning, Alignment, and Surgical Control in Language Models* (December 2026)
 
 ---
 
@@ -29,13 +31,14 @@ Focused critiques, benchmark diagnostics, Lean 4 formal notes, and compact repro
 
 ### A. Citing Published arXiv Papers (`권장: 정식 arXiv 논문 인용`)
 
-Whenever citing core white-box inference mechanisms, zero-patch serving taps (`mlxcel` / `livectl`), mid-layer semantic manifolds (`0.55L`–`0.75L`), thin terminal alignment/logit veneers, or pinpoint activation switches, please cite the canonical **arXiv preprints** directly:
+Whenever citing core white-box inference mechanisms, zero-patch serving taps (`mlxcel` / `livectl`), mid-layer semantic manifolds (`0.55L`–`0.75L`), thin terminal alignment/logit veneers, or pinpoint activation switches from *De AI corporis fabrica: Libri Quattuor — Neo Vesalius*, please cite the canonical **arXiv preprints** (*Liber I* / *Liber II*) directly:
 
 ```bibtex
 @article{jung2026inference,
   title   = {How Inference Changes {LLMs} from Black Box to White Box: Unified-Memory Prototyping, Zero-Patch {vLLM} and {SGLang} Plug-ins, and Cross-Engine Equivalence},
   author  = {Jung, Jioh},
   journal = {arXiv preprint arXiv:2612.33896},
+  note    = {De AI corporis fabrica: Libri Quattuor --- Neo Vesalius (Liber I)},
   url     = {https://arxiv.org/abs/2612.33896},
   year    = {2026}
 }
@@ -44,6 +47,7 @@ Whenever citing core white-box inference mechanisms, zero-patch serving taps (`m
   title   = {Shared Maps, Thin Veneers, and Pinpoint Switches: The Internal Geometry of Meaning, Alignment, and Surgical Control in Language Models},
   author  = {Jung, Jioh},
   journal = {arXiv preprint arXiv:2612.33897},
+  note    = {De AI corporis fabrica: Libri Quattuor --- Neo Vesalius (Liber II)},
   url     = {https://arxiv.org/abs/2612.33897},
   year    = {2026}
 }
